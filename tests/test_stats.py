@@ -67,3 +67,4 @@ def test_peak_month_unknown_building():
 
 def test_peak_month_empty_list():
     assert peak_month([], "B") is None
+

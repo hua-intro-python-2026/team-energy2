@@ -6,7 +6,7 @@ def readings_for(readings, building):
     Returns [] when the building has no readings.
     Does not change `readings`.
     """
-    
+
     target = building.strip().upper()
     values = []
 

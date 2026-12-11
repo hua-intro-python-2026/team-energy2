@@ -1,17 +1,15 @@
 def readings_for(readings, building):
-    """Return the readings of one building, in the order they appear in `readings`.
+    """Return copies of one building's readings in their original order.
 
-    `readings` is a list of records: {"building": "B", "month": "2026-01", "kwh": 125.5}.
-    The building matches after normalising: "b", " B " and "B" are the same building.
+    Building names are matched after trimming whitespace and ignoring case.
     Returns [] when the building has no readings.
-    Does not change `readings`.
+    Does not modify `readings`.
     """
-
     target = building.strip().upper()
     values = []
 
     for value in readings:
         if value["building"].strip().upper() == target:
-            values.append(value)
+            values.append(value.copy())
 
     return values

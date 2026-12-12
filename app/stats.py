@@ -3,6 +3,7 @@ def peak_month(readings, building):
 
     Choose the earliest month if consumption is tied. Return None if the
     building has no readings.
+    Months must be in YYYY-MM format.
     """
     best_month = None
     best_kwh = None

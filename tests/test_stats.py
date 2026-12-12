@@ -68,3 +68,9 @@ def test_peak_month_unknown_building():
 def test_peak_month_empty_list():
     assert peak_month([], "B") is None
 
+def test_peak_month_zero_consumption():
+    readings = [
+        {"building": "B", "month": "2026-01", "kwh": 0},
+    ]
+
+    assert peak_month(readings, "B") == "2026-01"

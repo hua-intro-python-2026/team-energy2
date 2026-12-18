@@ -18,4 +18,8 @@ def test_only_header_gives_empty_list(tmp_path):
     data.write_text("building,month,kwh\n", encoding="utf-8")
     assert load_records(data) == []
 
+def test_missing_value_is_skipped(tmp_path):
+    data = tmp_path / "records.csv"
+    data.write_text("building,month,kwh\nB,2026-01\nC,2026-01,98.2\n", encoding="utf-8")
+    assert load_records(data) == [{"building": "C", "month": "2026-01", "kwh": 98.2}]
 
